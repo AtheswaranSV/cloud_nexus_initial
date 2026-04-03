@@ -1,0 +1,16 @@
+{
+  "name": "cloud-weaver-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @services/api-gateway\" \"npm run dev -w @services/compute-service\" \"npm run dev -w @services/monitoring-service\"",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.0.0"
+  }
+}
